@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa América 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            display: grid;
+            grid-template-areas: 
+                "header header"
+                "aside main";
+            grid-template-rows: auto 1fr;
+            grid-template-columns: 250px 1fr;
+            height: 100vh;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+            transition: background 0.5s;
+        }
+
+        header {
+            grid-area: header;
+            background: linear-gradient(90deg, #003366, #007bff);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.5s;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header h1::before {
+            content: "⚽ ";
+        }
+
+        header h1::after {
+            content: " 🏆";
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        header nav ul li button {
+            background-color: #28a745;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        header nav ul li button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        aside {
+            grid-area: aside;
+            background: linear-gradient(180deg, #212529, #343a40);
+            color: white;
+            padding: 25px;
+            border-right: 2px solid #444;
+            overflow-y: auto;
+            transition: background 0.5s;
+        }
+
+        aside h2 {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            color: #28a745;
+            text-align: center;
+        }
+
+        aside h2::before {
+            content: "🌟 ";
+        }
+
+        aside nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        aside nav ul li {
+            margin-bottom: 15px;
+        }
+
+        aside nav ul li button {
+            background-color: #007bff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 15px;
+            font-weight: bold;
+            color: white;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        aside nav ul li button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        main {
+            grid-area: main;
+            padding: 30px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            margin: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: background 0.5s;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2 {
+            color: #003366;
+            border-bottom: 3px solid #28a745;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            transition: color 0.5s, border-color 0.5s;
+        }
+
+        p, ul {
+            line-height: 1.7;
+            color: #333;
+            font-size: 1.1rem;
+            transition: color 0.5s;
+        }
+
+        .list-group-item {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            padding: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .list-group-item:hover {
+            background-color: #e9ecef;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            text-align: left;
+        }
+
+        table th {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            font-weight: bold;
+            transition: background 0.5s;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        table tbody tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-primary {
+            background-color: #28a745;
+            border-color: #28a745;
+            border-radius: 25px;
+            padding: 10px 20px;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #218838;
+            border-color: #218838;
+        }
+
+        .emoji-section::before {
+            content: "⚽ ";
+            font-size: 1.5rem;
+        }
+
+        .emoji-list::before {
+            content: "🏅 ";
+            margin-right: 10px;
+        }
+
+        .emoji-table::before {
+            content: "📊 ";
+            margin-right: 10px;
+        }
+
+        /* Estilos para el selector de colores */
+        .color-selector {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .color-selector select {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .color-selector select:focus {
+            outline: none;
+            border-color: #28a745;
+        }
+
+        /* Temas de colores por país */
+        .theme-argentina {
+            --primary-bg: linear-gradient(135deg, #a2cffe, #ffffff);
+            --header-bg: linear-gradient(90deg, #75aadb, #b3e0ff);
+            --aside-bg: linear-gradient(180deg, #4682b4, #87cefa);
+            --main-bg: #e6f3ff;
+            --primary-color: #4682b4;
+            --accent-color: #75aadb;
+        }
+
+        .theme-brasil {
+            --primary-bg: linear-gradient(135deg, #ffeb3b, #ffffff);
+            --header-bg: linear-gradient(90deg, #009b3a, #fedf00);
+            --aside-bg: linear-gradient(180deg, #009b3a, #3cb371);
+            --main-bg: #fffacd;
+            --primary-color: #009b3a;
+            --accent-color: #fedf00;
+        }
+
+        .theme-colombia {
+            --primary-bg: linear-gradient(135deg, #ffca28, #ffffff);
+            --header-bg: linear-gradient(90deg, #003087, #ffca28);
+            --aside-bg: linear-gradient(180deg, #003087, #4169e1);
+            --main-bg: #fffde7;
+            --primary-color: #003087;
+            --accent-color: #ffca28;
+        }
+
+        .theme-chile {
+            --primary-bg: linear-gradient(135deg, #d52b1e, #ffffff);
+            --header-bg: linear-gradient(90deg, #0033a0, #d52b1e);
+            --aside-bg: linear-gradient(180deg, #0033a0, #4682b4);
+            --main-bg: #ffe6e6;
+            --primary-color: #0033a0;
+            --accent-color: #d52b1e;
+        }
+
+        .theme-uruguay {
+            --primary-bg: linear-gradient(135deg, #87ceeb, #ffffff);
+            --header-bg: linear-gradient(90deg, #003087, #87ceeb);
+            --aside-bg: linear-gradient(180deg, #003087, #4682b4);
+            --main-bg: #e6f3ff;
+            --primary-color: #003087;
+            --accent-color: #87ceeb;
+        }
+
+        .theme-argentina body { background: var(--primary-bg); }
+        .theme-argentina header { background: var(--header-bg); }
+        .theme-argentina aside { background: var(--aside-bg); }
+        .theme-argentina main { background: var(--main-bg); }
+        .theme-argentina h2 { color: var(--primary-color); border-color: var(--accent-color); }
+        .theme-argentina .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .theme-argentina .btn-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .theme-argentina table th { background: var(--header-bg); }
+
+        .theme-brasil body { background: var(--primary-bg); }
+        .theme-brasil header { background: var(--header-bg); }
+        .theme-brasil aside { background: var(--aside-bg); }
+        .theme-brasil main { background: var(--main-bg); }
+        .theme-brasil h2 { color: var(--primary-color); border-color: var(--accent-color); }
+        .theme-brasil .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .theme-brasil .btn-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .theme-brasil table th { background: var(--header-bg); }
+
+        .theme-colombia body { background: var(--primary-bg); }
+        .theme-colombia header { background: var(--header-bg); }
+        .theme-colombia aside { background: var(--aside-bg); }
+        .theme-colombia main { background: var(--main-bg); }
+        .theme-colombia h2 { color: var(--primary-color); border-color: var(--accent-color); }
+        .theme-colombia .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .theme-colombia .btn-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .theme-colombia table th { background: var(--header-bg); }
+
+        .theme-chile body { background: var(--primary-bg); }
+        .theme-chile header { background: var(--header-bg); }
+        .theme-chile aside { background: var(--aside-bg); }
+        .theme-chile main { background: var(--main-bg); }
+        .theme-chile h2 { color: var(--primary-color); border-color: var(--accent-color); }
+        .theme-chile .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .theme-chile .btn-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .theme-chile table th { background: var(--header-bg); }
+
+        .theme-uruguay body { background: var(--primary-bg); }
+        .theme-uruguay header { background: var(--header-bg); }
+        .theme-uruguay aside { background: var(--aside-bg); }
+        .theme-uruguay main { background: var(--main-bg); }
+        .theme-uruguay h2 { color: var(--primary-color); border-color: var(--accent-color); }
+        .theme-uruguay .btn-primary { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .theme-uruguay .btn-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
+        .theme-uruguay table th { background: var(--header-bg); }
+    </style>
+</head>
+<body>
+    <!-- Menú Horizontal (Header) -->
+    <header>
+        <h1>Copa América 2024</h1>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('home')">Inicio 🏠</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('countries')">Países 🌎</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('players')">Jugadores 🌟</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('scorers')">Goleadores ⚽</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('best-team')">Mejor Equipo 🏆</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('colors')">Colores 🎨</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Menú Vertical (Aside) -->
+    <aside>
+        <h2>Menú Lateral</h2>
+        <nav>
+            <ul class="nav flex-column">
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('home')">Landing Page 🏠</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('countries')">Países 🌎</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('players')">Jugadores 🌟</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('scorers')">Goleadores ⚽</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('best-team')">Mejor Equipo 🏆</button></li>
+                <li class="nav-item"><button class="btn btn-primary" onclick="showSection('colors')">Colores 🎨</button></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal (Main) -->
+    <main>
+        <!-- Sección de Landing Page (Inicio) -->
+        <section id="home" class="section active">
+            <h2 class="emoji-section">Bienvenido a la Copa América 2024</h2>
+            <p class="lead">Este sitio está dedicado a la Copa América 2024, celebrada en Estados Unidos. Argentina se coronó campeón al derrotar a Colombia 1-0 en la final. 🏆</p>
+            <p>Explora las secciones usando los menús horizontal o vertical para conocer más sobre los países participantes, jugadores destacados, goleadores, el mejor equipo y más.</p>
+            <p>¡Vive la pasión del fútbol sudamericano! ⚽🔥</p>
+        </section>
+
+        <!-- Sección de Países Participantes -->
+        <section id="countries" class="section">
+            <h2 class="emoji-section">Países Participantes</h2>
+            <p>La Copa América 2024 contó con 16 equipos: 10 de CONMEBOL y 6 invitados de CONCACAF.</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item emoji-list">Argentina 🇦🇷</li>
+                <li class="list-group-item emoji-list">Bolivia 🇧🇴</li>
+                <li class="list-group-item emoji-list">Brasil 🇧🇷</li>
+                <li class="list-group-item emoji-list">Chile 🇨🇱</li>
+                <li class="list-group-item emoji-list">Colombia 🇨🇴</li>
+                <li class="list-group-item emoji-list">Ecuador 🇪🇨</li>
+                <li class="list-group-item emoji-list">Paraguay 🇵🇾</li>
+                <li class="list-group-item emoji-list">Perú 🇵🇪</li>
+                <li class="list-group-item emoji-list">Uruguay 🇺🇾</li>
+                <li class="list-group-item emoji-list">Venezuela 🇻🇪</li>
+                <li class="list-group-item emoji-list">Canadá 🇨🇦</li>
+                <li class="list-group-item emoji-list">Costa Rica 🇨🇷</li>
+                <li class="list-group-item emoji-list">Jamaica 🇯🇲</li>
+                <li class="list-group-item emoji-list">México 🇲🇽</li>
+                <li class="list-group-item emoji-list">Panamá 🇵🇦</li>
+                <li class="list-group-item emoji-list">Estados Unidos 🇺🇸</li>
+            </ul>
+        </section>
+
+        <!-- Sección de Jugadores Destacados -->
+        <section id="players" class="section">
+            <h2 class="emoji-section">Jugadores Destacados</h2>
+            <p>Aquí una lista de los jugadores más destacados del torneo, basada en rankings y premios oficiales.</p>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Jugador</th>
+                        <th>País</th>
+                        <th>Logros</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>James Rodríguez 🌟</td>
+                        <td>Colombia 🇨🇴</td>
+                        <td>Mejor Jugador del Torneo (MVP), 1 gol y 6 asistencias</td>
+                    </tr>
+                    <tr>
+                        <td>Lautaro Martínez ⚽</td>
+                        <td>Argentina 🇦🇷</td>
+                        <td>Goleador del torneo con 5 goles, incluyendo el gol de la final</td>
+                    </tr>
+                    <tr>
+                        <td>Cristian Romero 🛡️</td>
+                        <td>Argentina 🇦🇷</td>
+                        <td>Defensor destacado, clave en la defensa campeona</td>
+                    </tr>
+                    <tr>
+                        <td>Federico Valverde 🎯</td>
+                        <td>Uruguay 🇺🇾</td>
+                        <td>Mediocampista clave, ayudó a Uruguay a llegar a semifinales</td>
+                    </tr>
+                    <tr>
+                        <td>Lionel Messi 🐐</td>
+                        <td>Argentina 🇦🇷</td>
+                        <td>Capitán y figura, aunque lesionado en la final</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección de Goleadores -->
+        <section id="scorers" class="section">
+            <h2 class="emoji-section">Goleadores Principales</h2>
+            <p>Lista de los máximos goleadores de la Copa América 2024.</p>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Posición</th>
+                        <th>Jugador</th>
+                        <th>País</th>
+                        <th>Goles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Lautaro Martínez ⚽</td>
+                        <td>Argentina 🇦🇷</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Salomón Rondón ⚽</td>
+                        <td>Venezuela 🇻🇪</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Jhon Córdoba ⚽</td>
+                        <td>Colombia 🇨🇴</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Luis Díaz ⚽</td>
+                        <td>Colombia 🇨🇴</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Daniel Muñoz ⚽</td>
+                        <td>Colombia 🇨🇴</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección de Mejor Equipo -->
+        <section id="best-team" class="section">
+            <h2 class="emoji-section">Mejor Equipo: Argentina</h2>
+            <p>Argentina fue el equipo destacado al ganar el torneo por segundo año consecutivo, logrando su título número 16. Derrotaron a Colombia 1-0 en la final con gol de Lautaro Martínez en tiempo extra. 🏆</p>
+            <p>Figuras clave: Lionel Messi (capitán 🐐), Emiliano Martínez (portero 🧤), Lautaro Martínez (goleador ⚽).</p>
+        </section>
+
+        <!-- Sección de Colores -->
+        <section id="colors" class="section">
+            <h2 class="emoji-section">Cambiar Colores 🎨</h2>
+            <p>Selecciona un país para cambiar el tema de colores de la página según su bandera:</p>
+            <div class="color-selector">
+                <select id="themeSelector" onchange="changeTheme()">
+                    <option value="">Seleccionar país</option>
+                    <option value="argentina">Argentina 🇦🇷</option>
+                    <option value="brasil">Brasil 🇧🇷</option>
+                    <option value="colombia">Colombia 🇨🇴</option>
+                    <option value="chile">Chile 🇨🇱</option>
+                    <option value="uruguay">Uruguay 🇺🇾</option>
+                </select>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function changeTheme() {
+            const themeSelector = document.getElementById('themeSelector');
+            const selectedTheme = themeSelector.value;
+            document.body.className = selectedTheme ? `theme-${selectedTheme}` : '';
+        }
+    </script>
+</body>
+</html>
